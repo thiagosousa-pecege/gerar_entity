@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Gerador de POCO (Tabela → Model)</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Tabela → POCO Model (C#)</h1>
+      <p>
+        Cole a tabela no formato “ColumnName | DataType | DataTypeFormatted | …”
+        e gere o model.
+      </p>
+    </header>
+
+    <section class="controls">
+      <div class="row">
+        <label>Namespace</label>
+        <input id="ns" type="text" value="database.Models" />
+      </div>
+      <div class="row">
+        <label>Nome da classe (opcional)</label>
+        <input
+          id="className"
+          type="text"
+          placeholder="Ex.: Bank (se vazio, inferido de TableName)"
+        />
+      </div>
+      <div class="row">
+        <label>TableName (para inferir a classe)</label>
+        <input id="tableName" type="text" placeholder="Ex.: GA_BANK" />
+      </div>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Tabela (entrada)</h2>
+          <div class="panel-actions">
+            <button id="pasteTable">Colar</button>
+            <button id="clearTable">Limpar</button>
+          </div>
+        </div>
+        <textarea
+          id="tableText"
+          spellcheck="false"
+          placeholder="Cole aqui a tabela..."
+        ></textarea>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Mapeamentos manuais (opcional)</h2>
+          <div class="panel-actions">
+            <button id="pasteManual">Colar</button>
+            <button id="clearManual">Limpar</button>
+          </div>
+        </div>
+        <textarea
+          id="manualMap"
+          spellcheck="false"
+          placeholder="Ex.:
+SYS_USER_NAME_LAST_CHANGE - UserLastChange
+SYS_USER_NAME_CREATOR - UserCreation"
+        ></textarea>
+      </div>
+    </section>
+
+    <section class="actions">
+      <button id="generate">Gerar Model</button>
+      <button id="copyOut">Copiar Código</button>
+      <button id="clearAll">Limpar Tudo</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Resultado</h2>
+      </div>
+      <pre
+        id="output"
+      ><code>// Cole a tabela e clique em "Gerar Model"</code></pre>
+    </section>
+
+    <footer>
+      <small
+        >Tipos: bigint→long, int→int, bit→bool, datetime→DateTime,
+        uniqueidentifier→Guid, varchar/nvarchar→string, numeric(p,s)→decimal
+        (s&gt;0) ou int/long (s=0).</small
+      >
+    </footer>
+
+    <script src="app.js"></script>
+  </body>
+</html>

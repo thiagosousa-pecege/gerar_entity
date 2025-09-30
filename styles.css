@@ -1,0 +1,164 @@
+:root {
+    --bg: #0f1220;
+    --card: #181c2f;
+    --ink: #e7e9f2;
+    --ink-dim: #aab0c0;
+    --pri: #5b8cff;
+    --muted: #2a2f4a;
+}
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    height: 100%
+}
+
+body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Liberation Sans", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+}
+
+header {
+    padding: 24px 20px 8px
+}
+
+h1 {
+    margin: 0 0 6px;
+    font-size: 20px
+}
+
+p {
+    margin: 0;
+    color: var(--ink-dim)
+}
+
+section.controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    padding: 12px 20px;
+}
+
+section.controls .row {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+label {
+    min-width: 190px;
+    color: var(--ink-dim)
+}
+
+input[type=text] {
+    flex: 1;
+    background: var(--card);
+    border: 1px solid var(--muted);
+    color: var(--ink);
+    padding: 10px 12px;
+    border-radius: 10px;
+    outline: none;
+}
+
+section.grid {
+    padding: 12px 20px 0;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.panel {
+    background: var(--card);
+    border: 1px solid var(--muted);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 260px;
+}
+
+.panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--muted);
+}
+
+.panel-head h2 {
+    margin: 0;
+    font-size: 16px
+}
+
+.panel-actions {
+    display: flex;
+    gap: 8px
+}
+
+button {
+    background: var(--pri);
+    border: 0;
+    color: white;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    filter: brightness(1.06)
+}
+
+button:active {
+    transform: translateY(1px)
+}
+
+textarea {
+    flex: 1;
+    width: 100%;
+    border: 0;
+    resize: vertical;
+    min-height: 220px;
+    background: transparent;
+    color: var(--ink);
+    padding: 14px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    outline: none;
+}
+
+section.actions {
+    padding: 12px 20px;
+    display: flex;
+    gap: 10px
+}
+
+pre {
+    margin: 0;
+    padding: 14px;
+    overflow: auto;
+    font-family: ui-monospace, Menlo, Consolas, monospace
+}
+
+footer {
+    padding: 8px 20px 20px;
+    color: var(--ink-dim)
+}
+
+@media (max-width: 980px) {
+    section.controls {
+        grid-template-columns: 1fr
+    }
+
+    section.grid {
+        grid-template-columns: 1fr
+    }
+
+    label {
+        min-width: 140px
+    }
+}
